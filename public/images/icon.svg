@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="API activity">
+  <rect x="3" y="3" width="34" height="34" rx="8" fill="#0176d3"/>
+  <path d="M11 20h18" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M22 13l7 7-7 7" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

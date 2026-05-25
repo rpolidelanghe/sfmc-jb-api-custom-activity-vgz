@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Send Data to API</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Send Data to API</h1>
+    <p class="intro">
+      Configure the values that Journey Builder sends when a contact reaches this custom decision activity.
+    </p>
+
+    <section class="card">
+      <div class="notice">
+        This activity has three Journey Builder paths: <strong>Success</strong>, <strong>Missing required data</strong>, and <strong>API error</strong>.
+        If RelatieNummer, Brand, or TemplateId is missing at runtime, the contact is sent to the Missing required data path and the target API is not called.
+      </div>
+
+      <label for="brand">Brand</label>
+      <select id="brand" name="brand" required>
+        <option value="VGZ">VGZ</option>
+        <option value="VGZbewuzt">VGZbewuzt</option>
+        <option value="UnitedConsumers">UnitedConsumers</option>
+        <option value="Unive Zorg">Unive Zorg</option>
+        <option value="ZEKUR">ZEKUR</option>
+        <option value="UMC Zorgverzekering">UMC Zorgverzekering</option>
+        <option value="IZA">IZA</option>
+        <option value="IZZ">IZZ</option>
+        <option value="Zorgzaam">Zorgzaam</option>
+      </select>
+      <p class="help">This value is static for this activity instance and is sent for every contact passing this step.</p>
+
+      <label for="templateId">TemplateId</label>
+      <input id="templateId" name="templateId" type="text" maxlength="100" placeholder="Example: WELCOME_001" required>
+      <p class="help">The template identifier selected by the marketer for this journey step.</p>
+
+      <label for="relatieNummer">RelatieNummer source binding</label>
+      <input id="relatieNummer" name="relatieNummer" type="text" placeholder="{{Event.APIEvent-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.KlantNR}}" required>
+      <p class="help">
+        Default source is the journey entry source field <strong>KlantNR</strong>. The outbound API payload still uses the field name <strong>RelatieNummer</strong>.
+        When available, the activity automatically detects the current Journey Entry Source and replaces the placeholder APIEvent key.
+      </p>
+
+      <label for="eventDefinitionKey">Detected Entry Event Key</label>
+      <input id="eventDefinitionKey" name="eventDefinitionKey" type="text" readonly placeholder="Detected after the Journey Entry Source is configured">
+      <div id="bindingStatus" class="info" aria-live="polite"></div>
+
+      <details>
+        <summary>Expected Journey Data binding pattern</summary>
+        <pre>{{Event.APIEvent-xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.KlantNR}}</pre>
+      </details>
+
+      <details>
+        <summary>Routing behavior</summary>
+        <pre>success     -> required data exists and the API call succeeded
+missingData -> RelatieNummer/KlantNR, Brand, or TemplateId was empty at runtime
+apiError    -> target API returned an error or timed out</pre>
+      </details>
+
+      <div id="error" class="error" role="alert" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/postmonger/postmonger.min.js"></script>
+  <script src="customActivity.js"></script>
+</body>
+</html>

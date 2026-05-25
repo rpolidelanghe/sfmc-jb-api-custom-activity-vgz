@@ -1,0 +1,10 @@
+{
+  "inArguments": [
+    { "RelatieNummer": "" },
+    { "Brand": "VGZ" },
+    { "TemplateId": "WELCOME_001" }
+  ],
+  "outArguments": [],
+  "activityObjectID": "example-activity-id",
+  "journeyId": "example-journey-id"
+}

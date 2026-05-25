@@ -1,0 +1,39 @@
+<script runat="server">
+Platform.Load("Core", "1.1.5");
+
+try {
+  var raw = Platform.Request.GetPostData("UTF-8");
+  var data = raw ? Platform.Function.ParseJSON(raw) : {};
+  var missing = [];
+
+  if (!data.RelatieNummer) missing.push("RelatieNummer");
+  if (!data.Brand) missing.push("Brand");
+  if (!data.TemplateId) missing.push("TemplateId");
+
+  var forceError = String(data.TemplateId || "") == "FORCE_ERROR";
+  var isError = missing.length > 0 || forceError;
+
+  var response = {
+    status: isError ? "ERROR" : "OK",
+    message: isError ? "CloudPage test endpoint returned an error." : "CloudPage test endpoint received the request.",
+    correlationId: "cp-" + new Date().getTime(),
+    missingFields: missing.join(","),
+    received: {
+      RelatieNummer: data.RelatieNummer || "",
+      Brand: data.Brand || "",
+      TemplateId: data.TemplateId || ""
+    }
+  };
+
+  Platform.Response.SetResponseHeader("Content-Type", "application/json");
+  Write(Platform.Function.Stringify(response));
+} catch (e) {
+  Platform.Response.SetResponseHeader("Content-Type", "application/json");
+  Write(Platform.Function.Stringify({
+    status: "ERROR",
+    message: String(e),
+    correlationId: "",
+    missingFields: ""
+  }));
+}
+</script>
