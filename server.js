@@ -289,14 +289,18 @@ app.post('/execute', async (req, res) => {
     let parsed = null;
     try { parsed = text ? JSON.parse(text) : null; } catch (e) { parsed = null; }
 
-    const success = apiResponse.ok && !applicationError(parsed);
+    const invalidJson = !parsed || typeof parsed !== 'object';
+    const success = apiResponse.ok && !invalidJson && !applicationError(parsed);
+
     return res.status(200).json(result({
       branchResult: success ? BRANCH.SUCCESS : BRANCH.API_ERROR,
       status: success ? 'OK' : 'API_ERROR',
       apiStatusCode: apiResponse.status,
-      message: responseMessage(text, parsed),
+      message: invalidJson
+        ? `Target API did not return valid JSON. Response preview: ${text ? text.slice(0, 250) : ''}`
+        : responseMessage(text, parsed),
       correlationId: correlationId(parsed),
-      errorCode: success ? '' : 'TARGET_API_ERROR'
+      errorCode: success ? '' : invalidJson ? 'TARGET_API_INVALID_JSON' : 'TARGET_API_ERROR'
     }));
   } catch (error) {
     return res.status(200).json(result({
